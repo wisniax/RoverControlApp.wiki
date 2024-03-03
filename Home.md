@@ -10,6 +10,7 @@
   - [MQTT Rover Status](#toc-rover-status)
   - [MQTT Rover Control](#toc-rover-control)
   - [MQTT Manipulator Control](#toc-manipulator-control)
+  - [MQTT Wheels feedback](#toc-wheels-feedback)
   - [MQTT Mission Status](#toc-mission-status)
   - [MQTT Set Point Of Interest](#toc-set-point)
   - [MQTT Feedback with a list of active objects](#toc-feedback-active-obj)
@@ -103,6 +104,21 @@ Topic definition (from settings): `(MqttTopic)/(MqttTopicManipulatorControl)`
 
 The example message looks like this:
 `{"Axis1":0.1001,"Axis2":-0.6493,"Axis3":0.33142,"Axis4":-0.7604548,"Axis5":0.3476,"Gripper":0,"Timestamp":1689672174749}`
+
+
+### <a id="toc-wheels-feedback"></a> MQTT Wheels feedback
+
+Here the App should receive JSON-serialized message via MQTT with the data of 1 wheel _(out of 4)_ that looks like this:
+```
+{"VescId":123,"ERPM":456,"Current":6.28000020980835,"DutyCycle":1.100000023841858,"AhUsed":2.200000047683716,"AhCharged":3.299999952316284,"WhUsed":4.400000095367432,"WhCharged":5.5,"TempFet":6.599999904632568,"TempMotor":7.699999809265137,"CurrentIn":8.800000190734864,"PidPos":9.899999618530274,"Tachometer":10.0,"VoltsIn":11.100000381469727,"ADC1":12.199999809265137,"ADC2":13.300000190734864,"ADC3":14.399999618530274,"PPM":15.5,"Timestamp":1709149075503}
+```
+Values are in SI units, with the exception of `Timestamp` being Unix Time Milliseconds standard
+
+Property `VescId` is different for each wheel (up to 4 for now) and the assignment of `VescId` -> Wheel (e.g. Wheel Top-Left) should be modifiable via settings.
+
+Topic definition (from settings): `(MqttTopic)/(MqttTopicWheelsFeedback)`
+> Default path: `RappTORS/WheelsFeedback`
+
 
 ### <a id="toc-mission-status"></a> MQTT Mission Status
 
