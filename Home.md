@@ -21,7 +21,13 @@ This document covers how to implement Rover Control via this App. Still WiP.
 
 ## <a id="toc-contribute"></a>How To Contribute
 
-WiP
+If you wonder how to setup environment for this project [you should see this](https://github.com/wisniax/RoverControlApp/wiki/Developer-Environment-Setup)
+
+As for contribution part:
+
+1. Create fork of this repository
+2. Make changes
+3. Create Pull Request
 
 ## <a id="toc-api"></a>API
 
