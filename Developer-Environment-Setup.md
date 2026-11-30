@@ -10,9 +10,9 @@ Code editor, i strongly suggest use of Visual Studio 2022 or Visual Studio Code,
 - [Visual Studio Code](https://code.visualstudio.com/) - [see installation](#visual-studio-code-setup)
 
 Godot engine in **mono** version (with C# support):  
-- [Godot 4.3 (Github Release Page)](https://github.com/godotengine/godot/releases/tag/4.3-stable)  
-  - [Godot_v4.3-stable_mono_win64.zip (Direct)](https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_mono_win64.zip) - for 64bit machine  
-  - [Godot_v4.3-stable_mono_win32.zip (Direct)](https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_mono_win32.zip) - for 32bit machine  
+- [Godot 4.7.2 (Github Release Page)](https://github.com/godotengine/godot/releases/tag/4.7.2-stable)  
+  - [Godot_v4.7.2-stable_mono_win64.zip (Direct)](https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_win64.zip) - for 64bit machine  
+  - [Godot_v4.7.2-stable_mono_win32.zip (Direct)](https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.7.2-stable_mono_win32.zip) - for 32bit machine  
 
 
 ## Visual Studio Setup ##
@@ -32,7 +32,7 @@ This was quick, wasn't it?
 
 ### 1. Extract contents of .zip file into desired location. ###
 
-For example: `D:\GoDot\` with path to main Godot executable being: `D:\GoDot\Godot_v4.3-stable_mono_win64\Godot_v4.3-stable_mono_win64.exe`
+For example: `D:\GoDot\` with path to main Godot executable being: `D:\GoDot\Godot_v4.7.2-stable_mono_win64\Godot_v4.7.2-stable_mono_win64.exe`
 
 
 ### 2. Add directory containing main Godot executable to PATH variable. ###
@@ -43,7 +43,7 @@ For example: `D:\GoDot\` with path to main Godot executable being: `D:\GoDot\God
 2. Click "Advanced system settings".
 3. Click "Environment Variables".
 4. Under "System Variables", find the PATH variable, select it, and click "Edit". If there is no PATH variable, click "New".
-5. Add your directory containing main Godot executable to the beginning of the variable value followed by ; (a semicolon). For example, if the value was `C:\Windows\System32`, change it to `D:\GoDot\Godot_v4.3-stable_mono_win64\;C:\Windows\System32`.
+5. Add your directory containing main Godot executable to the beginning of the variable value followed by ; (a semicolon). For example, if the value was `C:\Windows\System32`, change it to `D:\GoDot\Godot_v4.7.2-stable_mono_win64\;C:\Windows\System32`.
 6. Click "OK".
 
 
@@ -62,9 +62,9 @@ Code editor, i strongly suggest use of Visual Studio Code, as it's configured.
   - [dotnet-install.sh (Direct)](https://dot.net/v1/dotnet-install.sh)
 
 Godot engine in **mono** version (with C# support):  
-- [Godot 4.3 (Github Release Page)](https://github.com/godotengine/godot/releases/tag/4.3-stable)  
-  - [Godot_v4.3-stable_mono_linux_x86_64.zip (Direct)](https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_mono_linux_x86_64.zip) - for 64bit machine  
-  - [Godot_v4.3-stable_mono_linux_x86_32.zip (Direct)](https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_mono_linux_x86_32.zip) - for 32bit machine  
+- [Godot 4.7.2 (Github Release Page)](https://github.com/godotengine/godot/releases/tag/4.7.2-stable)  
+  - [Godot_v4.7.2-stable_mono_linux_x86_64.zip (Direct)](https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_linux_x86_64.zip) - for 64bit machine  
+  - [Godot_v4.7.2-stable_mono_linux_x86_32.zip (Direct)](https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_linux_x86_32.zip) - for 32bit machine  
 
 
 ## DotNet Setup ##
@@ -90,7 +90,7 @@ Make it executable
 chmod +x ./dotnet-install.sh
 ```
 
-Make it nstall DotNet 8.0 into */opt/dotnet* directory
+Make it install DotNet 8.0 into */opt/dotnet* directory
 
 ```sh
 sudo ./dotnet-install.sh --no-path -c 8.0 -i /opt/dotnet
@@ -120,26 +120,26 @@ sudo echo -e "\nexport DOTNET_CLI_TELEMETRY_OPTOUT=true\n" >> /etc/bash.bashrc.l
 ## Godot Setup ##
 
 Well, am I no linux expert but here you can learn how its done by me, in system wide installation setup.  
-**Important stuff to note if you prefer doing it your way**: configs for VS Code are expecting Godot executable to be accessable by the link *godot-4.3-mono*.
+**Important stuff to note if you prefer doing it your way**: configs for VS Code are expecting Godot executable to be accessable by the link *godot-4.7.2-mono*.
 
 ### 1. Extract contents of .zip file
 
 We will extract Godot directly into */opt* directory  
 
 ```sh
-sudo unzip Godot_v4.3-stable_mono_linux_x86_64.zip -d /opt
+sudo unzip Godot_v4.7.2-stable_mono_linux_x86_64.zip -d /opt
 ```
 
 (Optionally) Make sure that godot executable is actually "executable"
 
 ```sh
-sudo chmod u=rwx,g=rx,o=rx /opt/Godot_v4.3-stable_mono_linux_x86_64/Godot_v4.3-stable_mono_linux.x86_64
+sudo chmod u=rwx,g=rx,o=rx /opt/Godot_v4.7.2-stable_mono_linux_x86_64/Godot_v4.7.2-stable_mono_linux.x86_64
 ```
 
 ### 2. Add Godot link to */usr/local/bin/*
 
 ```sh
-sudo ln -s /opt/Godot_v4.3-stable_mono_linux_x86_64/Godot_v4.3-stable_mono_linux.x86_64 /usr/local/bin/godot-4.3-mono
+sudo ln -s /opt/Godot_v4.7.2-stable_mono_linux_x86_64/Godot_v4.7.2-stable_mono_linux.x86_64 /usr/local/bin/godot-4.7.2-mono
 ```
 
 # Platform Independant Installation Steps
